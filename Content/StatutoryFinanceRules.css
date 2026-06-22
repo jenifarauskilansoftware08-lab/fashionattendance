@@ -1,0 +1,169 @@
+/* StatutoryFinanceRules.css */
+main {
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.header-info-h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.header-info-p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    display: block;
+}
+
+.form-container {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.title-icon {
+    width: 44px;
+    height: 44px;
+    background-color: var(--primary-orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.section-title-h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #334155;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.btn-close {
+    width: 40px;
+    height: 40px;
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+
+.btn-close:hover {
+    background-color: #fecaca;
+    transform: scale(1.05);
+}
+
+.rules-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1.5px solid #f1f5f9;
+    background-color: white;
+    color: #1e293b;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    background-color: #fff9f5;
+}
+
+.form-footer {
+    margin-top: 40px;
+}
+
+.btn-save {
+    width: 100%;
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-save:hover {
+    background-color: #b45309;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .rules-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+}

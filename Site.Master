@@ -1,0 +1,1435 @@
+﻿<%@ Master Language="vb" AutoEventWireup="false" CodeBehind="Site.Master.vb" Inherits="AttendanceHRSoftware.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Dot Attendance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Content/Site.master.css?v=1.1">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        /* PREMIUM CORPORATE LIGHT LOADER - FASHION DOT */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top left, #f0f9ff, #ffffff), 
+                        radial-gradient(circle at bottom right, #f8fafc, #eff6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            overflow: hidden;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+        }
+
+        @media (min-width: 1025px) {
+            .loading-overlay {
+                backdrop-filter: blur(10px);
+                background: radial-gradient(circle at top left, rgba(240, 249, 255, 0.9), rgba(255, 255, 255, 0.95));
+            }
+        }
+
+        .loading-overlay.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        /* Core Luxury Loader */
+        .luxury-loader-wrap {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .orbital-loader {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 576px) {
+            .orbital-loader {
+                width: 110px;
+                height: 110px;
+                margin-bottom: 30px;
+            }
+            
+            .orbital-center {
+                inset: 22px !important;
+            }
+            
+            .orbital-center i {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        .orbital-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid #f1f5f9;
+        }
+
+        .orbital-inner {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: #0ea5e9;
+            border-right-color: #38bdf8;
+            animation: spin-orbital 1.5s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+            filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.4));
+        }
+
+        .orbital-center {
+            position: absolute;
+            inset: 30px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05), 0 10px 30px rgba(14, 165, 233, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbital-center i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-icon 2s ease-in-out infinite;
+        }
+
+        @keyframes spin-orbital {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Branding Stack */
+        .brand-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fade-up-text 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        @keyframes fade-up-text {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loader-pre-title {
+            font-size: 0.8rem;
+            color: #0ea5e9;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .loader-main-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 576px) {
+            .loader-main-title {
+                font-size: 1.6rem;
+            }
+            
+            .loader-pre-title {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+            
+            .luxury-progress {
+                width: 140px !important;
+            }
+        }
+
+        .loader-status-v3 {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .loader-status-v3::before, .loader-status-v3::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .luxury-progress {
+            width: 180px;
+            height: 4px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            margin-top: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .luxury-progress-fill {
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+            width: 30%;
+            background: linear-gradient(90deg, #0ea5e9, #6366f1, #0ea5e9);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            animation: shimmer-slide 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer-slide {
+            0% { left: -30%; background-position: 200% 0; }
+            50% { background-position: 0% 0; }
+            100% { left: 100%; background-position: -200% 0; }
+        }
+        
+        /* Notification Badge Styles - Corner Overlap Style */
+        #nav-RequestsNotification {
+            position: relative;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 8px; /* Adjusted to be inside the item */
+            right: 12px;
+            background-color: #f59e0b; /* Orange color requested by user */
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            padding: 0;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        @keyframes badge-pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* â”€â”€ Notification Bell Badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .bell-badge-dot {
+            position: absolute;
+            top: -4px; right: -4px;
+            width: 10px; height: 10px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            display: block;
+        }
+
+        /* â”€â”€ Notification Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #notifPanel {
+            position: fixed;
+            top: 60px;
+            right: 16px;
+            width: 380px;
+            max-width: calc(100vw - 32px);
+            max-height: 80vh;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 4px 20px rgba(0,0,0,0.08);
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: notifSlideIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes notifSlideIn {
+            from { opacity:0; transform:translateY(-12px) scale(0.97); }
+            to   { opacity:1; transform:translateY(0) scale(1); }
+        }
+        .notif-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        .notif-panel-icon { font-size: 1.1rem; }
+        .notif-panel-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+        .notif-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+        .notif-close-btn:hover { background: rgba(255,255,255,0.35); }
+        .notif-list {
+            overflow-y: auto;
+            flex: 1;
+            padding: 8px 0;
+        }
+        .notif-loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        .notif-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        .notif-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 18px;
+            border-bottom: 1px solid #f8fafc;
+            transition: background 0.15s;
+            cursor: default;
+        }
+        .notif-item:hover { background: #f8fafc; }
+        .notif-icon-wrap {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .notif-icon-wrap.notif-pending  { background: #eff6ff; color: #3b82f6; }
+        .notif-icon-wrap.notif-approved { background: #f0fdf4; color: #16a34a; }
+        .notif-icon-wrap.notif-rejected { background: #fef2f2; color: #dc2626; }
+        .notif-content { flex: 1; min-width: 0; }
+        .notif-type { font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
+        .notif-sub  { font-size: 0.72rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .notif-time { font-size: 0.68rem; color: #94a3b8; margin-top: 3px; }
+        .notif-status-badge {
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+            align-self: flex-start;
+            margin-top: 2px;
+        }
+        .badge-pending  { background: #eff6ff; color: #3b82f6; }
+        .badge-approved { background: #f0fdf4; color: #16a34a; }
+        .badge-rejected { background: #fef2f2; color: #dc2626; }
+        .notif-section-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 10px 18px 4px;
+        }
+        .notif-branch-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 14px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #fafbff;
+        }
+        .notif-branch-chip {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.68rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .notif-branch-count {
+            display: inline-flex;
+            min-width: 18px;
+            height: 18px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 0.62rem;
+        }
+        .notif-branch-empty {
+            padding: 10px 18px 14px;
+            color: #94a3b8;
+            font-size: 0.76rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simplified Corporate Light Loading Animation -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="luxury-loader-wrap">
+            <div class="orbital-loader">
+                <div class="orbital-ring"></div>
+                <div class="orbital-inner"></div>
+                <div class="orbital-center">
+                    <i class="fas fa-dot-circle"></i>
+                </div>
+            </div>
+            <div class="brand-stack">
+                <span class="loader-pre-title">Fashion Dot's</span>
+                <h1 class="loader-main-title">Attendance System</h1>
+                <div class="loader-status-v3">Preparing Dashboard...</div>
+                <div class="luxury-progress">
+                    <div class="luxury-progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="MasterScriptManager" runat="server" EnablePageMethods="true"></asp:ScriptManager>
+        <div class="page-container">
+            <aside class="sidebar" id="sidebar">
+                <div class="logo-container">
+                    <div class="logo-icon"><i class="fas fa-dot-circle"></i></div>
+                    <span class="logo-text">Fashion Dot</span>  
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="Dashboard.aspx" class="nav-item" id="nav-Dashboard">
+                        <i class="fas fa-th-large"></i><span>Dashboard</span>
+                    </a>
+                    <div class="nav-group">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-calendar-check"></i><span>Attendance Hub</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="Attendance.aspx" class="submenu-item" id="nav-Attendance"><i class="fas fa-calendar-alt"></i>Attendance</a>
+                            <a href="OnDutyLedger.aspx" class="submenu-item" id="nav-OnDutyLedger"><i class="fas fa-briefcase"></i>On Duty Ledger</a>
+                            <a href="LateLedger.aspx" class="submenu-item" id="nav-LateLedger"><i class="fas fa-clock"></i>Late Ledger</a>
+                            <a href="PermissionLedger.aspx" class="submenu-item" id="nav-PermissionLedger"><i class="fas fa-hand-paper"></i>Permission Ledger</a>
+                            <a href="HalfDayLedger.aspx" class="submenu-item" id="nav-HalfDayLedger"><i class="fas fa-calendar-range"></i>Half Day Ledger</a>
+                            <a href="OTLedger.aspx" class="submenu-item" id="nav-OTLedger"><i class="fas fa-history"></i>OT Ledger</a>
+                            <a href="LeaveLedger.aspx" class="submenu-item" id="nav-LeaveLedger"><i class="fas fa-door-open"></i>Leave Ledger</a>
+                            <a href="TimeChangeLedger.aspx" class="submenu-item" id="nav-TimeChangeLedger"><i class="fas fa-business-time"></i>Time Change Ledger</a>
+                            <a href="CompOffLedger.aspx" class="submenu-item" id="nav-CompOffLedger"><i class="fas fa-calendar-check"></i>Comp Off Ledger</a>
+                            <a href="AdvanceLedger.aspx" class="submenu-item" id="nav-AdvanceLedger"><i class="fas fa-file-invoice-dollar"></i>Advance Request Ledger</a>
+
+                            <a href="TimeSheet.aspx" class="submenu-item" id="nav-TimeSheet"><i class="fas fa-table"></i>Time Sheet</a>
+                            <a href="MasterReport.aspx" class="submenu-item" id="nav-MasterReport"><i class="fas fa-file-alt"></i>Master Report</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-file-invoice-dollar"></i><span>Payroll Hub</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="PayrollGeneration.aspx" class="submenu-item" id="nav-PayrollGeneration"><i class="fas fa-calculator"></i>Payroll Generation</a>
+
+                            <a href="SalaryLedger.aspx" class="submenu-item" id="nav-SalaryLedger"><i class="fas fa-book-open"></i>Salary Ledger</a>
+                            <a href="DeductionLedger.aspx" class="submenu-item" id="nav-DeductionLedger"><i class="fas fa-minus-circle"></i>Deduction Ledger</a>
+                            <a href="StatutoryLedger.aspx" class="submenu-item" id="nav-StatutoryLedger"><i class="fas fa-university"></i>Statutory (ESI/PF)</a>
+                            <a href="AdvanceLog.aspx" class="submenu-item" id="nav-AdvanceLog"><i class="fas fa-hand-holding-usd"></i>Advance Log</a>
+                            <a href="PaymentAudit.aspx" class="submenu-item" id="nav-PaymentAudit"><i class="fas fa-shield-alt"></i>Payment Audit</a>
+                            <a href="BranchLedger.aspx" class="submenu-item" id="nav-BranchLedger"><i class="fas fa-store"></i>Branch Ledger</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-users"></i><span>Employees Hub</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="ActiveStaff.aspx" class="submenu-item" id="nav-ActiveStaff"><i class="fas fa-user-check"></i>Active Staff</a>
+                            <a href="RelievedStaffDatabase.aspx" class="submenu-item" id="nav-RelievedStaffDatabase"><i class="fas fa-user-slash"></i>Relieved Staff Database</a>
+                            <a href="StaffFinancialReport.aspx" class="submenu-item" id="nav-StaffFinancialReport"><span class="rs-icon">Rs</span>Staff Financial Report</a>
+                            <a href="OfficialRegistry.aspx" class="submenu-item" id="nav-OfficialRegistry"><i class="fas fa-clipboard-list"></i>Official Registry</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-check-circle"></i><span>Approval Module</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="MissedApproval.aspx" class="submenu-item" id="nav-MissedApproval"><i class="fas fa-edit"></i>Missed log</a>
+                            <a href="PermissionApproval.aspx" class="submenu-item" id="nav-PermissionApproval"><i class="fas fa-user-clock"></i>Permission log</a>
+                            <a href="HalfDayApproval.aspx" class="submenu-item" id="nav-HalfDayApproval"><i class="fas fa-calendar-minus"></i>Half Day log</a>
+                            <a href="LeaveApproval.aspx" class="submenu-item" id="nav-LeaveApproval"><i class="fas fa-calendar-times"></i>Leave log</a>
+                            <a href="OnDutyApproval.aspx" class="submenu-item" id="nav-OnDutyApproval"><i class="fas fa-briefcase"></i>OnDuty log</a>
+                            <a href="LateApproval.aspx" class="submenu-item" id="nav-LateApproval"><i class="fas fa-hourglass-half"></i>Late approval log</a>
+                            <a href="OTApproval.aspx" class="submenu-item" id="nav-OTApproval"><i class="fas fa-clock"></i>Ot reg log</a>
+                            <a href="TimeChangeApproval.aspx" class="submenu-item" id="nav-TimeChangeApproval"><i class="fas fa-history"></i>Time change log</a>
+                            <a href="AdvanceApproval.aspx" class="submenu-item" id="nav-AdvanceApproval"><i class="fas fa-hand-holding-usd"></i>Advance Request</a>
+                            <a href="CompOffApproval.aspx" class="submenu-item" id="nav-CompOffApproval"><i class="fas fa-calendar-check"></i>Comp Off log</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-file-signature"></i><span>Work Entry Reports</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="WorkReportLedger.aspx" class="submenu-item" id="nav-WorkReportLedger"><i class="fas fa-book"></i>Work Report Ledger</a>
+                            <a href="TaskManagement.aspx" class="submenu-item" id="nav-TaskManagement"><i class="fas fa-tasks"></i>Task</a>
+                        </div>
+                    </div>
+                    <a href="RequestsNotification.aspx" class="nav-item" id="nav-RequestsNotification">
+                        <i class="fas fa-bell"></i><span>Requests Notification</span>
+                        <asp:Label ID="lblRequestBadge" runat="server" CssClass="badge-dot" style="display:none;"></asp:Label>
+                    </a>
+                    <a href="LogDetails.aspx" class="nav-item" id="nav-LogDetails">
+                        <i class="fas fa-history"></i><span>Log Details</span>
+                    </a>
+                    <a href="Holidays.aspx" class="nav-item" id="nav-Holidays">
+                        <i class="fas fa-umbrella-beach"></i><span>Holidays</span>
+                    </a>
+                    <div class="nav-group" id="navGroupEmpRequests" style="display:none;">
+                        <a class="nav-item" onclick="toggleSubmenu(this); return false;" href="#">
+                            <i class="fas fa-paper-plane"></i><span>Request</span><i class="fas fa-chevron-down arrow"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="LeaveApproval.aspx" class="submenu-item" id="nav-empReqLeave"><i class="fas fa-calendar-times"></i>Request Leave</a>
+                            <a href="PermissionApproval.aspx" class="submenu-item" id="nav-empReqPermission"><i class="fas fa-user-clock"></i>Request Permission</a>
+                            <a href="HalfDayApproval.aspx" class="submenu-item" id="nav-empReqHalfDay"><i class="fas fa-calendar-minus"></i>Request Half Day</a>
+                            <a href="CompOffApproval.aspx" class="submenu-item" id="nav-empReqCompOff"><i class="fas fa-calendar-plus"></i>Request Comp Off</a>
+                        </div>
+                    </div>
+                    <a href="Settings.aspx" class="nav-item" id="nav-Settings">
+                        <i class="fas fa-cog"></i><span>Settings</span>
+                    </a>
+                    <a href="empPayroll.aspx" class="nav-item" id="nav-empPayroll">
+                        <i class="fas fa-file-invoice-dollar"></i><span>My Payroll</span>
+                    </a>
+                    <a href="Login.aspx?action=logout" class="nav-item">
+                        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="version-badge">
+                        <i class="fas fa-rocket"></i>
+                        <span>v <%= GetAppVersion() %></span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="page-header">
+                    <div class="mobile-row-top">
+                        <button class="mobile-menu-toggle" id="menuToggle" onclick="toggleSidebar(); return false;">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="mobile-top-bar">
+                            <a href="#" class="notification-bell" id="bellMobile" onclick="toggleNotifPanel(event)">
+                                <i class="fas fa-bell"></i>
+                                <span class="bell-badge-dot" id="bellMobileBadge" style="display:none;"></span>
+                            </a>
+                            <a href="ProfileSettings.aspx" class="user-profile" id="lnkMasterProfile" runat="server">
+                                <img id="MasterUserAvatar" runat="server" src="https://ui-avatars.com/api/?name=HRFDYL&background=00a67d&color=fff" alt="HRFDYL" class="user-avatar" clientidmode="Static">
+                                <span class="user-name" id="MasterUserNameLabel" runat="server" clientidmode="Static">HRFDYL</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="branch-selector" onclick="toggleBranchDropdown()">
+                            <i class="fas fa-location-dot"></i>
+                            <span id="SelectedBranchLabel">Branch: All Branches</span>
+                            <i class="fas fa-chevron-down"></i>
+                            <div class="branch-dropdown" id="branchDropdown">
+                                <a href="#" onclick="selectBranch('All Branches'); return false;">All Branches</a>
+                                <a href="#" onclick="selectBranch('Coimbatore'); return false;">Head Office - Coimbatore</a>
+                                <a href="#" onclick="selectBranch('Chennai'); return false;">Branch - Chennai</a>
+                                <a href="#" onclick="selectBranch('Hyderabad'); return false;">Branch - Hyderabad</a>
+                                <a href="#" onclick="selectBranch('Bengaluru'); return false;">Branch - Bengaluru</a>
+                                <a href="#" onclick="selectBranch('Pune'); return false;">Branch - Pune</a>
+                            </div>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-bar">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="GlobalSearchInput" placeholder="Search pages..." autocomplete="off">
+                            </div>
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+                        
+                        <!-- Desktop Actions -->
+                        <div class="header-actions-desktop d-none d-md-flex align-items-center gap-3 ms-3">
+                            <a href="#" class="notification-bell position-relative" id="bellDesktop" onclick="toggleNotifPanel(event)">
+                                <i class="fas fa-bell"></i>
+                                <span class="bell-badge-dot" id="bellDesktopBadge" style="display:none;"></span>
+                            </a>
+                            <a href="ProfileSettings.aspx" class="user-profile d-flex align-items-center gap-2" id="lnkMasterProfileDesktop" runat="server">
+                                <img id="MasterUserAvatarDesktop" runat="server" src="https://ui-avatars.com/api/?name=HRFDYL&background=00a67d&color=fff" alt="HRFDYL" class="user-avatar" clientidmode="Static">
+                                <span class="user-name fw-semibold mb-0" id="MasterUserNameLabelDesktop" runat="server" clientidmode="Static">HRFDYL</span>
+                            </a>
+                        </div>
+                    </div>
+                </header>
+
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+    </form>
+
+    <!-- â”€â”€ Notification Popup Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <div id="notifBackdrop" onclick="closeNotifPanel()" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.25);"></div>
+    <div id="notifPanel" style="display:none;">
+        <div class="notif-panel-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-bell notif-panel-icon"></i>
+                <span class="notif-panel-title">Notifications</span>
+            </div>
+            <button class="notif-close-btn" onclick="closeNotifPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="notifList" class="notif-list">
+            <div class="notif-loading">
+                <i class="fas fa-circle-notch fa-spin"></i><br>Loading...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // â”€â”€ Navigation Link Correction for Employees â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    var isEmployee = <%= IsEmployee.ToString().ToLower() %>;
+    var isAdminUser = <%= (Not IsEmployee).ToString().ToLower() %>;
+
+    (function () {
+        var page = window.location.pathname.split('/').pop();
+            
+            // If user is logged in and is an employee (NOT admin), adjust links
+            if (isAdminUser) {
+                var empPayrollLink = document.getElementById('nav-empPayroll');
+                if (empPayrollLink) empPayrollLink.style.display = 'none';
+            }
+            if (isEmployee) {
+                var loggedInUserId = '<%= If(Session("UserId") IsNot Nothing, Session("UserId").ToString().Trim(), "") %>';
+                var allowedEmpIds = ['2026260301', '2025240301', '2026060501', '2026010402'];
+
+                var links = document.querySelectorAll('.nav-menu a, .submenu a');
+                links.forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (href && href !== '#' && !href.startsWith('emp') && !href.includes('logout') && !href.includes('empProfileSetting.aspx') && !href.includes('Settings.aspx') && !href.includes('Approval.aspx')) {
+                        if (href.includes('TaskManagement.aspx')) {
+                            link.setAttribute('href', 'empTaskManagement.aspx');
+                            link.innerHTML = '<i class="fas fa-tasks"></i>My Tasks';
+                            
+                            if (allowedEmpIds.includes(loggedInUserId)) {
+                                var teamTaskLink = document.createElement('a');
+                                teamTaskLink.setAttribute('href', 'TaskManagement.aspx');
+                                teamTaskLink.className = 'submenu-item';
+                                teamTaskLink.id = 'nav-TeamTasks';
+                                teamTaskLink.innerHTML = '<i class="fas fa-users-cog"></i>Team Tasks';
+                                link.parentNode.insertBefore(teamTaskLink, link.nextSibling);
+                            }
+                        } else if (href.includes('WorkReportLedger.aspx')) {
+                            link.setAttribute('href', 'empWorkEntryReport.aspx');
+                        } else {
+                            link.setAttribute('href', 'emp' + href);
+                        }
+                    }
+                });
+
+                // Hide hubs that employees shouldn't see
+                var groups = document.querySelectorAll('.nav-group');
+                groups.forEach(function(group) {
+                    var text = group.textContent.toLowerCase();
+                    if (text.includes('payroll hub') || text.includes('employees hub') || text.includes('approval module')) {
+                        group.style.display = 'none';
+                    }
+                });
+                
+                // Hide Settings and Requests Notification link for employees
+                var settingsLink = document.getElementById('nav-Settings');
+                if (settingsLink) settingsLink.style.display = 'none';
+
+                var reqNotifLink = document.getElementById('nav-RequestsNotification');
+                if (reqNotifLink) reqNotifLink.style.display = 'none';
+
+                var logDetailsLink = document.getElementById('nav-LogDetails');
+                if (logDetailsLink) logDetailsLink.style.display = 'none';
+
+                // Rename Attendance Hub to Attendance Entry for employees
+                var navSpans = document.querySelectorAll('.nav-menu .nav-item span');
+                navSpans.forEach(function (s) {
+                    if (s.innerText.trim() === 'Attendance Hub') {
+                        s.innerText = 'Attendance Entry';
+                    }
+                    if (s.innerText.trim() === 'Work Report Ledger') {
+                        s.innerText = 'Work Entry Report';
+                    }
+                });
+
+                // Show Request module only for specified employee IDs
+                var loggedInUserId = '<%= If(Session("UserId") IsNot Nothing, Session("UserId").ToString().Trim(), "") %>';
+                var allowedEmpIds = ['2026260301', '2025240301', '2026060501', '2026010402'];
+                var reqGroup = document.getElementById('navGroupEmpRequests');
+                if (reqGroup) {
+                    if (allowedEmpIds.includes(loggedInUserId)) {
+                        reqGroup.style.display = 'block';
+                    } else {
+                        reqGroup.style.display = 'none';
+                    }
+                }
+            }
+
+            // Highlight active link
+            var pageName = page.replace('.aspx', '');
+            var urlParams = new URLSearchParams(window.location.search);
+            var reqParam = urlParams.get('req');
+            if (isEmployee && (pageName === 'LeaveApproval' || pageName === 'PermissionApproval' || pageName === 'HalfDayApproval' || pageName === 'CompOffApproval')) {
+                var reqSubEl = document.getElementById('nav-empReq' + (pageName === 'LeaveApproval' ? 'Leave' : (pageName === 'PermissionApproval' ? 'Permission' : (pageName === 'HalfDayApproval' ? 'HalfDay' : 'CompOff'))));
+                if (reqSubEl) {
+                    reqSubEl.classList.add('active');
+                    var submenu = reqSubEl.closest('.submenu');
+                    if (submenu) {
+                        submenu.classList.add('show');
+                        var toggle = submenu.previousElementSibling;
+                        if (toggle) toggle.classList.add('expanded');
+                    }
+                }
+            } else if (reqParam) {
+                var reqSubEl = document.getElementById('nav-empReq' + (reqParam === 'leave' ? 'Leave' : (reqParam === 'permission' ? 'Permission' : 'HalfDay')));
+                if (reqSubEl) {
+                    reqSubEl.classList.add('active');
+                    var submenu = reqSubEl.closest('.submenu');
+                    if (submenu) {
+                        submenu.classList.add('show');
+                        var toggle = submenu.previousElementSibling;
+                        if (toggle) toggle.classList.add('expanded');
+                    }
+                }
+            } else if (pageName.startsWith('emp')) {
+                // If on an emp page, try to highlight the base page id in nav
+                var baseId = pageName; 
+                var el = document.getElementById('nav-' + baseId);
+                // Try also without 'emp' prefix for highlighting if the id matches the base
+                if (!el) el = document.getElementById('nav-' + baseId.substring(3));
+                
+                if (el) {
+                    el.classList.add('active');
+                    if (el.classList.contains('submenu-item')) {
+                        var submenu = el.closest('.submenu');
+                        if (submenu) {
+                            submenu.classList.add('show');
+                            var toggle = submenu.previousElementSibling;
+                            if (toggle) toggle.classList.add('expanded');
+                        }
+                    }
+                }
+            } else {
+                var el = document.getElementById('nav-' + pageName);
+                if (el) el.classList.add('active');
+            }
+        })();   
+
+        // â”€â”€ Submenu Accordion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function closeAllSubmenus(exceptSubmenu) {
+            document.querySelectorAll('.submenu.show').forEach(function (submenu) {
+                if (submenu !== exceptSubmenu) {
+                    submenu.classList.remove('show');
+                    var tb = submenu.previousElementSibling;
+                    if (tb && tb.classList.contains('nav-item')) tb.classList.remove('expanded');
+                }
+            });
+        }
+
+        function toggleSubmenu(element) {
+            var submenu = element.nextElementSibling;
+            if (submenu && submenu.classList.contains('submenu')) {
+                var isOpening = !submenu.classList.contains('show');
+                closeAllSubmenus(submenu);
+                if (isOpening) {
+                    submenu.classList.add('show');
+                    element.classList.add('expanded');
+                } else {
+                    submenu.classList.remove('show');
+                    element.classList.remove('expanded');
+                }
+            }
+        }
+
+        // â”€â”€ Branch Dropdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function toggleBranchDropdown() {
+            document.getElementById('branchDropdown').classList.toggle('show');
+        }
+
+        function getBranchLabel(name) {
+            if (!name || name === 'All Branches') return 'Branch: All Branches';
+            return (name === 'Coimbatore' ? 'Head Office - ' : 'Branch - ') + name;
+        }
+
+        function setBranchCookie(name) {
+            if (name && name !== 'All Branches') {
+                var expires = new Date();
+                expires.setFullYear(expires.getFullYear() + 1);
+                document.cookie = 'SelectedBranch=' + encodeURIComponent(name) + '; path=/; expires=' + expires.toUTCString() + '; SameSite=Lax';
+            } else {
+                // Clear cookie
+                document.cookie = 'SelectedBranch=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+            }
+        }
+
+        function getBranchCookie() {
+            var match = document.cookie.match(/(?:^|;\s*)SelectedBranch=([^;]+)/);
+            return match ? decodeURIComponent(match[1]) : '';
+        }
+
+        function applyBranchToNavLinks(branch) {
+            var navLinks = document.querySelectorAll('.nav-menu a[href], .submenu a[href]');
+            navLinks.forEach(function (link) {
+                var href = link.getAttribute('href');
+                if (!href || href === '#' || href.startsWith('javascript') || href.includes('logout')) return;
+                
+                var parts = href.split('?');
+                var basePage = parts[0];
+                var params = new URLSearchParams(parts[1] || '');
+                
+                if (branch && branch !== 'All Branches') {
+                    params.set('branch', branch);
+                } else {
+                    params.delete('branch');
+                }
+                
+                var paramStr = params.toString();
+                link.setAttribute('href', basePage + (paramStr ? '?' + paramStr : ''));
+            });
+        }
+
+        function selectBranch(name) {
+            // Show the loading animation explicitly upon branch selection
+            if (typeof showLoader === 'function') {
+                showLoader();
+            }
+
+            // Update label immediately
+            document.getElementById('SelectedBranchLabel').textContent = getBranchLabel(name);
+            document.getElementById('branchDropdown').classList.remove('show');
+
+            // Set cookie as client-side backup
+            setBranchCookie(name);
+
+            // Update sidebar nav links
+            applyBranchToNavLinks(name);
+
+            // Save to ASP.NET Session via ASHX handler, THEN redirect
+            var branchValue = (name && name !== 'All Branches') ? name : '';
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'SetBranch.ashx?branch=' + encodeURIComponent(branchValue), true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    // Force the query string via URL so it is fully reliable
+                    // even if the ASHX session/cookie fails in this environment.
+                    var currentPage = window.location.pathname.split('/').pop() || 'Dashboard.aspx';
+                    if (!currentPage) currentPage = 'Dashboard.aspx';
+                    var cleanPage = currentPage.split('?')[0];
+                    var urlParams = new URLSearchParams(window.location.search);
+                    if (name && name !== 'All Branches') {
+                        urlParams.set('branch', name);
+                    } else {
+                        // Explicitly set branch= empty so server knows "All Branches" was chosen
+                        urlParams.set('branch', '');
+                    }
+                    var paramStr = urlParams.toString();
+                    
+                    setTimeout(function() {
+                        window.location.href = cleanPage + (paramStr ? '?' + paramStr : '');
+                    }, 400); 
+                }
+            };
+            xhr.send();
+        }
+
+        // On page load: restore branch label from cookie (server already filtered data)
+        (function () {
+            var isEmployee = '<%= IsEmployee.ToString().ToLower() %>';
+            var sessionBranch = '<%= LoggedInBranch %>';
+
+            var activeBranch = '';
+            if (isEmployee === 'true' && sessionBranch && sessionBranch !== '') {
+                activeBranch = sessionBranch;
+            } else {
+                activeBranch = getBranchCookie();
+            }
+
+            if (activeBranch && activeBranch !== 'All Branches') {
+                var el = document.getElementById('SelectedBranchLabel');
+                if (el) el.textContent = getBranchLabel(activeBranch);
+                applyBranchToNavLinks(activeBranch);
+            }
+        })();
+
+        window.onclick = function (e) {
+            if (!e.target.closest('.branch-selector')) {
+                var bd = document.getElementById('branchDropdown');
+                if (bd) bd.classList.remove('show');
+            }
+            if (!e.target.closest('.search-container')) {
+                var sr = document.getElementById('searchResults');
+                if (sr) sr.classList.remove('show');
+            }
+            if (window.innerWidth <= 1024) {
+                var sidebar = document.getElementById('sidebar');
+                if (sidebar && sidebar.classList.contains('mobile-show')) {
+                    if (!e.target.closest('.sidebar') && !e.target.closest('#menuToggle')) {
+                        sidebar.classList.remove('mobile-show');
+                    }
+                }
+            }
+        };
+
+        // â”€â”€ Mobile Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.classList.toggle('mobile-show');
+        }
+
+        // â”€â”€ Global Search â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        var pages = [
+            { name: 'Dashboard', url: 'Dashboard.aspx', icon: 'fa-th-large', keywords: 'dashboard home' },
+            { name: 'Attendance', url: 'Attendance.aspx', icon: 'fa-calendar-alt', keywords: 'attendance calendar tracking' },
+            { name: 'On Duty Ledger', url: 'OnDutyLedger.aspx', icon: 'fa-briefcase', keywords: 'on duty od ledger' },
+            { name: 'Work Report Ledger', url: 'WorkReportLedger.aspx', icon: 'fa-file-signature', keywords: 'work report ledger entry voice record' },
+            { name: 'Late Ledger', url: 'LateLedger.aspx', icon: 'fa-clock', keywords: 'late lates ledger' },
+            { name: 'Permission Ledger', url: 'PermissionLedger.aspx', icon: 'fa-hand-paper', keywords: 'permission ledger' },
+            { name: 'OT Ledger', url: 'OTLedger.aspx', icon: 'fa-history', keywords: 'ot overtime ledger' },
+            { name: 'Leave Ledger', url: 'LeaveLedger.aspx', icon: 'fa-door-open', keywords: 'leave vacation sick ledger' },
+            { name: 'Lunch Ledger', url: 'LunchLedger.aspx', icon: 'fa-utensils', keywords: 'lunch break food' },
+            { name: 'Time Sheet', url: 'TimeSheet.aspx', icon: 'fa-table', keywords: 'timesheet time hours' },
+            { name: 'Master Report', url: 'MasterReport.aspx', icon: 'fa-file-alt', keywords: 'report master analytics' },
+            { name: 'Payroll Generation', url: 'PayrollGeneration.aspx', icon: 'fa-calculator', keywords: 'payroll salary payment' },
+
+            { name: 'Salary Ledger', url: 'SalaryLedger.aspx', icon: 'fa-book-open', keywords: 'salary ledger' },
+            { name: 'Statutory Ledger', url: 'StatutoryLedger.aspx', icon: 'fa-university', keywords: 'statutory esi pf tax' },
+            { name: 'Advance Log', url: 'AdvanceLog.aspx', icon: 'fa-hand-holding-usd', keywords: 'advance loan salary advance' },
+            { name: 'Payment Audit', url: 'PaymentAudit.aspx', icon: 'fa-shield-alt', keywords: 'payment audit finance' },
+            { name: 'Branch Ledger', url: 'BranchLedger.aspx', icon: 'fa-store', keywords: 'branch location ledger' },
+            { name: 'Active Staff', url: 'ActiveStaff.aspx', icon: 'fa-user-check', keywords: 'staff employees active' },
+            { name: 'Relieved Staff', url: 'RelievedStaffDatabase.aspx', icon: 'fa-user-slash', keywords: 'relieved ex-employees staff' },
+            { name: 'Staff Financial Report', url: 'StaffFinancialReport.aspx', icon: 'fa-file-invoice-dollar', keywords: 'staff finance report' },
+            { name: 'Official Registry', url: 'OfficialRegistry.aspx', icon: 'fa-clipboard-list', keywords: 'registry official documents' },
+            { name: 'Holidays', url: 'Holidays.aspx', icon: 'fa-umbrella-beach', keywords: 'holidays public off days' },
+            { name: 'Settings', url: 'Settings.aspx', icon: 'fa-cog', keywords: 'settings config admin' },
+            { name: 'Log Details', url: 'LogDetails.aspx', icon: 'fa-history', keywords: 'log details history attendance punch requests actions' },
+            { name: 'Profile Settings', url: isAdminUser ? 'ProfileSettings.aspx' : 'empProfileSetting.aspx', icon: 'fa-user', keywords: 'profile user account' }
+        ];
+
+        var globalSearch = document.getElementById('GlobalSearchInput');
+        if (globalSearch) {
+            globalSearch.addEventListener('input', function (e) {
+                var query = e.target.value.toLowerCase().trim();
+                var searchResults = document.getElementById('searchResults');
+                searchResults.innerHTML = '';
+                if (query.length > 0) {
+                    var filtered = pages.filter(function (p) {
+                        return p.name.toLowerCase().includes(query) || p.keywords.includes(query);
+                    });
+                    if (filtered.length > 0) {
+                        searchResults.classList.add('show');
+                        filtered.forEach(function (p) {
+                            var item = document.createElement('div');
+                            item.className = 'search-result-item';
+                            item.innerHTML = '<i class="fas ' + p.icon + '"></i><span class="text">' + p.name + '</span>';
+                            item.onclick = function () { window.location.href = p.url; };
+                            searchResults.appendChild(item);
+                        });
+                    } else {
+                        searchResults.classList.add('show');
+                        searchResults.innerHTML = '<div class="no-results">No pages found</div>';
+                    }
+                } else {
+                    searchResults.classList.remove('show');
+                }
+            });
+        }
+
+        // â”€â”€ Loading Animation Handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function showLoader() {
+            const loader = document.getElementById('loadingOverlay');
+            if (loader) {
+                loader.style.display = 'flex';
+                loader.classList.remove('fade-out');
+            }
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('loadingOverlay');
+            if (loader) {
+                loader.classList.add('fade-out');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 400);
+            }
+        }
+
+        // Hide loader when page finishes loading
+        window.addEventListener('load', hideLoader);
+        
+        // Ensure loader shows when leaving page (e.g. form submit, back button)
+        window.addEventListener('beforeunload', function(e) {
+            if (window.isDownload) {
+                window.isDownload = false; // reset
+                return;
+            }
+            showLoader();
+        });
+
+        // Show loader on page transition (link clicks)
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                const target = this.getAttribute('target');
+                
+                // Only show for actual internal page navigations
+                if (href && 
+                    href !== '#' && 
+                    !href.startsWith('javascript:') && 
+                    !this.hasAttribute('onclick') && 
+                    !target && 
+                    !e.defaultPrevented) {
+                    showLoader();
+                }
+            });
+        });
+
+        // Handle ASP.NET WebForms Postbacks (AJAX / UpdatePanels)
+        if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_beginRequest(function(sender, args) {
+                showLoader();
+            });
+            prm.add_endRequest(hideLoader);
+        }
+
+        function alignStageDetailsDropdowns() {
+            var pct = String.fromCharCode(37);
+            if (!document.getElementById('fdStageDetailsAlignStyle')) {
+                var style = document.createElement('style');
+                style.id = 'fdStageDetailsAlignStyle';
+                style.textContent =
+                    '.fd-stage-details-card .fd-stage-details-row {' +
+                    'display:flex !important; align-items:flex-end !important; gap:12px !important; width:100' + pct + ' !important;' +
+                    '}' +
+                    '.fd-stage-details-card .fd-stage-details-field {' +
+                    'flex:1 1 0 !important; width:calc((100' + pct + ' - 12px)/2) !important; max-width:none !important;' +
+                    'min-width:0 !important; display:flex !important; flex-direction:column !important; justify-content:flex-end !important; gap:6px !important;' +
+                    '}' +
+                    '.fd-stage-details-card .fd-stage-details-field label,' +
+                    '.fd-stage-details-card .fd-stage-details-field .label {' +
+                    'min-height:28px !important; display:flex !important; align-items:flex-end !important; margin:0 !important; line-height:1.15 !important;' +
+                    '}' +
+                    '.fd-stage-details-card .fd-stage-details-field select {' +
+                    'width:100' + pct + ' !important; max-width:none !important; min-width:0 !important; height:44px !important; min-height:44px !important;' +
+                    'border-radius:6px !important; border:1px solid #94a3b8 !important; padding:0 14px !important; background-color:#fff !important;' +
+                    '}';
+                document.head.appendChild(style);
+            }
+
+            function getCommonAncestor(a, b) {
+                var parents = [];
+                var node = a;
+                while (node) {
+                    parents.push(node);
+                    node = node.parentElement;
+                }
+                node = b;
+                while (node) {
+                    if (parents.indexOf(node) !== -1) return node;
+                    node = node.parentElement;
+                }
+                return null;
+            }
+
+            function getDirectChild(parent, child) {
+                var node = child;
+                while (node && node.parentElement !== parent) {
+                    node = node.parentElement;
+                }
+                return node;
+            }
+
+            var candidates = Array.prototype.slice.call(document.querySelectorAll('div, section, article, fieldset'));
+            var cards = candidates.filter(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ');
+                return /stage details/i.test(text) && el.querySelectorAll('select').length >= 2;
+            }).filter(function (card) {
+                var nested = Array.prototype.slice.call(card.querySelectorAll('div, section, article, fieldset'));
+                return !nested.some(function (child) {
+                    var text = (child.textContent || '').replace(/\s+/g, ' ');
+                    return /stage details/i.test(text) && child.querySelectorAll('select').length >= 2;
+                });
+            });
+
+            cards.forEach(function (card) {
+                if (card.querySelector('.fd-stage-details-row')) return;
+                card.classList.add('fd-stage-details-card');
+
+                var selects = Array.prototype.slice.call(card.querySelectorAll('select')).slice(0, 2);
+                var row = getCommonAncestor(selects[0], selects[1]);
+                while (row && row !== card) {
+                    var firstField = getDirectChild(row, selects[0]);
+                    var secondField = getDirectChild(row, selects[1]);
+                    if (firstField && secondField && firstField !== secondField) break;
+                    row = row.parentElement;
+                }
+
+                var fields;
+                if (!row || row === card) {
+                    fields = selects.map(function (select) {
+                        var node = select.parentElement;
+                        var best = select.parentElement;
+                        while (node && node !== card) {
+                            var labelText = (node.textContent || '').replace(/\s+/g, ' ');
+                            if (/pipeline/i.test(labelText)) best = node;
+                            node = node.parentElement;
+                        }
+                        return best;
+                    });
+                    row = getCommonAncestor(fields[0], fields[1]) || card;
+                } else {
+                    fields = [getDirectChild(row, selects[0]), getDirectChild(row, selects[1])];
+                }
+                if (!fields[0] || !fields[1] || fields[0] === fields[1]) return;
+
+                if (row && row !== card) {
+                    row.classList.add('fd-stage-details-row');
+                    row.style.setProperty('display', 'grid', 'important');
+                    row.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
+                    row.style.setProperty('column-gap', '12px', 'important');
+                    row.style.setProperty('row-gap', '12px', 'important');
+                    row.style.setProperty('width', '100' + pct, 'important');
+                    row.style.setProperty('max-width', '100' + pct, 'important');
+                    row.style.setProperty('align-items', 'end', 'important');
+                }
+
+                fields.forEach(function (field) {
+                    field.classList.add('fd-stage-details-field');
+                    field.style.setProperty('width', row && row !== card ? '100' + pct : 'calc((100' + pct + ' - 12px)/2)', 'important');
+                    field.style.setProperty('min-width', '0', 'important');
+                    field.style.setProperty('max-width', 'none', 'important');
+                    field.style.setProperty('display', row && row !== card ? 'flex' : 'inline-flex', 'important');
+                    field.style.setProperty('flex-direction', 'column', 'important');
+                    field.style.setProperty('justify-content', 'flex-end', 'important');
+                    field.style.setProperty('gap', '6px', 'important');
+                    field.style.setProperty('vertical-align', 'bottom', 'important');
+                    field.style.setProperty('margin-right', field === fields[0] && (!row || row === card) ? '12px' : '0', 'important');
+
+                    var label = field.querySelector('label, .label, [class*="label"], span');
+                    if (label && !label.querySelector('select')) {
+                        label.style.setProperty('min-height', '28px', 'important');
+                        label.style.setProperty('display', 'flex', 'important');
+                        label.style.setProperty('align-items', 'flex-end', 'important');
+                        label.style.setProperty('line-height', '1.15', 'important');
+                        label.style.setProperty('margin-bottom', '0', 'important');
+                    }
+                });
+
+                selects.forEach(function (select) {
+                    select.style.setProperty('width', '100' + pct, 'important');
+                    select.style.setProperty('min-width', '0', 'important');
+                    select.style.setProperty('max-width', 'none', 'important');
+                    select.style.setProperty('height', '44px', 'important');
+                    select.style.setProperty('min-height', '44px', 'important');
+                    select.style.setProperty('border-radius', '6px', 'important');
+                    select.style.setProperty('border', '1px solid #94a3b8', 'important');
+                    select.style.setProperty('padding', '0 14px', 'important');
+                    select.style.setProperty('background-color', '#ffffff', 'important');
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', alignStageDetailsDropdowns);
+        window.addEventListener('load', alignStageDetailsDropdowns);
+        setTimeout(alignStageDetailsDropdowns, 300);
+        setTimeout(alignStageDetailsDropdowns, 1000);
+        new MutationObserver(function () {
+            alignStageDetailsDropdowns();
+        }).observe(document.body, { childList: true, subtree: true });
+        if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(alignStageDetailsDropdowns);
+        }
+
+        // â”€â”€ Heartbeat / Keep-Alive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Pings the server every 5 minutes (300,000ms) to keep the session active
+        // and prevent automatic logout during long form entry.
+        setInterval(function() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'SetBranch.ashx?heartbeat=' + new Date().getTime(), true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    console.log('Session refreshed: ' + new Date().toLocaleTimeString());
+                }
+            };
+            xhr.send();
+        }, 300000); // 5 minutes
+
+        // â”€â”€ Notification Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        var _notifLoaded = false;
+        var _notifOpen   = false;
+
+        function toggleNotifPanel(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            if (_notifOpen) { closeNotifPanel(); return; }
+            openNotifPanel();
+        }
+
+        function openNotifPanel() {
+            var panel    = document.getElementById('notifPanel');
+            var backdrop = document.getElementById('notifBackdrop');
+            if (!panel) return;
+            panel.style.display    = 'flex';
+            backdrop.style.display = 'block';
+            _notifOpen = true;
+            if (!_notifLoaded) { fetchNotifications(); }
+        }
+
+        function closeNotifPanel() {
+            var panel    = document.getElementById('notifPanel');
+            var backdrop = document.getElementById('notifBackdrop');
+            if (panel)    panel.style.display    = 'none';
+            if (backdrop) backdrop.style.display = 'none';
+            _notifOpen = false;
+        }
+
+        function fetchNotifications() {
+            var list = document.getElementById('notifList');
+            if (!list) return;
+            list.innerHTML = '<div class="notif-loading"><i class="fas fa-circle-notch fa-spin"></i><br>Loading...</div>';
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'GetNotifications.ashx?_=' + Date.now(), true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                try {
+                    var data = JSON.parse(xhr.responseText);
+                    renderNotifications(data);
+                    _notifLoaded = true;
+                    // Show/hide badge dot
+                    var showBadge = data.count > 0;
+                    ['bellMobileBadge','bellDesktopBadge'].forEach(function(id){
+                        var el = document.getElementById(id);
+                        if (el) el.style.display = showBadge ? 'block' : 'none';
+                    });
+                } catch(ex) {
+                    list.innerHTML = '<div class="notif-empty"><i class="fas fa-exclamation-circle"></i><br>Could not load notifications.</div>';
+                }
+            };
+            xhr.send();
+        }
+
+        function renderNotifications(data) {
+            var list = document.getElementById('notifList');
+            if (!list) return;
+
+            var isEmp = data.isEmployee;
+            var html = '';
+            var items = data.items || [];
+            var branches = data.branches || [];
+
+            if (!isEmp && branches.length > 0) {
+                html += '<div class="notif-branch-strip">';
+                html += '<span class="notif-branch-chip"><i class="fas fa-layer-group"></i>All <span class="notif-branch-count">' + escHtml(String(data.count || 0)) + '</span></span>';
+                branches.forEach(function (branch) {
+                    html += '<span class="notif-branch-chip"><i class="fas fa-location-dot"></i>' +
+                        escHtml(branch.label || branch.name || 'Branch') +
+                        '<span class="notif-branch-count">' + escHtml(String(branch.count || 0)) + '</span></span>';
+                });
+                html += '</div>';
+            }
+
+            if (items.length === 0) {
+                html += '<div class="notif-empty"><i class="fas fa-bell-slash" style="font-size:2rem;color:#cbd5e1;"></i><br><br>No notifications found.</div>';
+                list.innerHTML = html;
+                return;
+            }
+
+            html += '<div class="notif-section-label">' + (isEmp ? 'My Requests' : 'Pending Requests') + ' &nbsp;-&nbsp; ' + items.length + ' total</div>';
+
+            function renderItem(item) {
+                var statusClass = (item.status || '').toLowerCase() === 'approved' ? 'notif-approved'
+                    : (item.status || '').toLowerCase() === 'rejected' ? 'notif-rejected'
+                    : 'notif-pending';
+                var badgeClass = (item.status || '').toLowerCase() === 'approved' ? 'badge-approved'
+                    : (item.status || '').toLowerCase() === 'rejected' ? 'badge-rejected'
+                    : 'badge-pending';
+
+                var empLine = (!isEmp && item.empName) ? '<div class="notif-sub" style="font-weight:600;color:#475569;">' + escHtml(item.empName) + '</div>' : '';
+                var branchLine = (!isEmp && item.branchLabel) ? '<div class="notif-sub"><i class="fas fa-location-dot" style="font-size:0.62rem;"></i> ' + escHtml(item.branchLabel) + '</div>' : '';
+                var subLine = item.details ? '<div class="notif-sub">' + escHtml(item.details) + '</div>' : '';
+
+                return '<div class="notif-item">' +
+                    '<div class="notif-icon-wrap ' + statusClass + '"><i class="fas ' + (item.icon || 'fa-bell') + '"></i></div>' +
+                    '<div class="notif-content">' +
+                    '<div class="notif-type">' + escHtml(item.type || 'Request') + (item.reqNo && item.reqNo !== '-' ? ' <span style="color:#94a3b8;font-weight:400;">#' + escHtml(item.reqNo) + '</span>' : '') + '</div>' +
+                    empLine +
+                    branchLine +
+                    subLine +
+                    '<div class="notif-time"><i class="fas fa-clock" style="font-size:0.6rem;"></i> ' + escHtml(item.time || '') + '</div>' +
+                    '</div>' +
+                    '<span class="notif-status-badge ' + badgeClass + '">' + escHtml(item.status || 'Pending') + '</span>' +
+                    '</div>';
+            }
+
+            if (isEmp) {
+                items.forEach(function (item) { html += renderItem(item); });
+            } else {
+                branches.forEach(function (branch) {
+                    var branchName = (branch.name || '').toLowerCase();
+                    var branchItems = items.filter(function (item) {
+                        return ((item.branch || 'Unassigned').toLowerCase() === branchName);
+                    });
+
+                    if (branchItems.length === 0) return;
+
+                    html += '<div class="notif-section-label">' + escHtml(branch.label || branch.name || 'Branch') + ' &nbsp;-&nbsp; ' + branchItems.length + '</div>';
+                    branchItems.forEach(function (item) { html += renderItem(item); });
+                });
+
+                var groupedNames = branches.map(function (b) { return (b.name || '').toLowerCase(); });
+                items.filter(function (item) {
+                    return groupedNames.indexOf((item.branch || 'Unassigned').toLowerCase()) === -1;
+                }).forEach(function (item, index) {
+                    if (index === 0) html += '<div class="notif-section-label">Other Branch</div>';
+                    html += renderItem(item);
+                });
+            }
+
+            list.innerHTML = html;
+        }
+        function escHtml(str) {
+            return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function approvalFilterToIsoDate(value) {
+            var text = (value || '').trim();
+            var match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+            if (!match) return text;
+
+            return match[3] + '-' + match[2].padStart(2, '0') + '-' + match[1].padStart(2, '0');
+        }
+
+        function approvalFilterToDisplayDate(value) {
+            var text = (value || '').trim();
+            var match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!match) return text;
+
+            return match[3] + '/' + match[2] + '/' + match[1];
+        }
+
+        function attachApprovalDateFilters() {
+            var inputs = document.querySelectorAll("input[id$='txtGlobalDateFilter'], input[id$='txtDateFilter']");
+            inputs.forEach(function(input) {
+                input.type = 'text';
+                input.placeholder = 'dd/mm/yyyy';
+                input.inputMode = 'numeric';
+                input.maxLength = 10;
+                input.value = approvalFilterToDisplayDate(input.value);
+
+                if (input.dataset.approvalDatePickerReady === '1') return;
+                input.dataset.approvalDatePickerReady = '1';
+
+                var openPicker = function() {
+                    var isoValue = approvalFilterToIsoDate(input.value);
+                    input.type = 'date';
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(isoValue)) {
+                        input.value = isoValue;
+                    }
+                    if (typeof input.showPicker === 'function') {
+                        try { input.showPicker(); } catch (e) { }
+                    }
+                };
+
+                input.addEventListener('focus', openPicker);
+                input.addEventListener('click', openPicker);
+                input.addEventListener('blur', function() {
+                    input.type = 'text';
+                    input.value = approvalFilterToDisplayDate(input.value);
+                    input.placeholder = 'dd/mm/yyyy';
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', attachApprovalDateFilters);
+        window.addEventListener('load', function() {
+            attachApprovalDateFilters();
+            if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager && !window.__approvalDateFiltersEndRequestReady) {
+                window.__approvalDateFiltersEndRequestReady = true;
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(attachApprovalDateFilters);
+            }
+        });
+
+        if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+            window.__approvalDateFiltersEndRequestReady = true;
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(attachApprovalDateFilters);
+        }
+
+        // Auto-load badge dot state on page load (no panel open)
+        (function() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'GetNotifications.ashx?_=' + Date.now(), true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                try {
+                    var data = JSON.parse(xhr.responseText);
+                    var showBadge = data.count > 0;
+                    ['bellMobileBadge','bellDesktopBadge'].forEach(function(id){
+                        var el = document.getElementById(id);
+                        if (el) el.style.display = showBadge ? 'block' : 'none';
+                    });
+                } catch(ex) {}
+            };
+            xhr.send();
+        })();
+    </script>
+</body>
+</html>
+

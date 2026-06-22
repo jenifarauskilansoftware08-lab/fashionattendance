@@ -1,0 +1,241 @@
+/* PaymentAudit.css */
+.container {
+    width: 100%;
+    max-width: 1500px;
+}
+
+.page-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.h1-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.p-description {
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: block;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.05em;
+}
+
+.date-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    padding: 10px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.date-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    width: 100px;
+}
+
+.ledger-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 100px;
+}
+
+.ledger-table-container {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 24px;
+}
+
+.list-header {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1.5fr;
+    padding: 18px 32px;
+    background: #fff9f5;
+    border-bottom: 1px solid #fee6d3;
+    align-items: center;
+}
+
+.list-header span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #b45309;
+    letter-spacing: 0.1em;
+}
+
+.entry-card {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1.5fr;
+    padding: 16px 32px;
+    align-items: center;
+    border-bottom: 1px solid #f8fafc;
+    transition: background-color 0.2s;
+}
+
+.entry-card:last-child {
+    border-bottom: none;
+}
+
+.entry-card:hover {
+    background-color: #f8fafc;
+}
+
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+}
+
+.avatar,
+.staff-photo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 2px solid white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    object-fit: cover;
+}
+
+.staff-photo {
+    background: #f8fafc;
+}
+
+.avatar-jd {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.avatar-js {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.avatar-pj {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.emp-details .name {
+    display: block;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.emp-details .id {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.val-cell {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.money {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.deduction {
+    color: #64748b;
+}
+
+.net-paid {
+    font-weight: 800;
+    color: #1e293b;
+    font-size: 1.05rem;
+}
+
+.grand-total-footer {
+    background: #fff9f5;
+    padding: 24px 40px;
+    border-radius: 20px;
+    border: 1px solid #fee6d3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(217, 119, 6, 0.08);
+    margin-top: 24px;
+}
+
+/* @media for fixed positioning removed as it's now a relative card */
+
+.footer-label {
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #334155;
+    letter-spacing: 0.05em;
+}
+
+.footer-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-orange);
+}

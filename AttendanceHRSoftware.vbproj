@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{443527DB-46AB-431E-B77C-ACBEAE009126}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>AttendanceHRSoftware</RootNamespace>
+    <AssemblyName>AttendanceHRSoftware</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44315</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>AttendanceHRSoftware.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>AttendanceHRSoftware.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.32.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Protobuf.3.32.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.6.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>packages\MySql.Data.9.6.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="ZstdSharp, Version=0.8.6.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>packages\ZstdSharp.Port.0.8.6\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Collections.Specialized" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Text" />
+    <Import Include="System.Text.RegularExpressions" />
+    <Import Include="System.Web" />
+    <Import Include="System.Web.Caching" />
+    <Import Include="System.Web.SessionState" />
+    <Import Include="System.Web.Security" />
+    <Import Include="System.Web.Profile" />
+    <Import Include="System.Web.UI" />
+    <Import Include="System.Web.UI.WebControls" />
+    <Import Include="System.Web.UI.WebControls.WebParts" />
+    <Import Include="System.Web.UI.HtmlControls" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ActiveStaff.aspx" />
+    <Content Include="AdvanceLog.aspx" />
+    <Content Include="Attendance.aspx" />
+    <Content Include="AttendanceHubCustomization.aspx" />
+    <Content Include="BranchLedger.aspx" />
+    <Content Include="BranchManagement.aspx" />
+    <Content Include="Content\ActiveStaff.css" />
+    <Content Include="Content\AdvanceLog.css" />
+    <Content Include="Content\Attendance.css" />
+    <Content Include="Content\AttendanceHubCustomization.css" />
+    <Content Include="Content\BranchLedger.css" />
+    <Content Include="Content\BranchManagement.css" />
+    <Content Include="Content\Dashboard.css" />
+    <Content Include="Content\DataVisibility.css" />
+    <Content Include="Content\Holidays.css" />
+    <Content Include="Content\LateLedger.css" />
+    <Content Include="Content\LeaveLedger.css" />
+    <Content Include="Content\LunchLedger.css" />
+    <Content Include="Content\MasterReport.css" />
+    <Content Include="Content\OfficialRegistry.css" />
+    <Content Include="Content\OnDutyLedger.css" />
+    <Content Include="Content\OTLedger.css" />
+    <Content Include="Content\PaymentAudit.css" />
+    <Content Include="Content\PayrollGeneration.css" />
+    <Content Include="Content\PermissionLedger.css" />
+    <Content Include="Content\Profile.css" />
+    <Content Include="Content\RegisterNewBranch.css" />
+    <Content Include="Content\RelievedStaffDatabase.css" />
+    <Content Include="Content\SalaryLedger.css" />
+    <Content Include="Content\Settings.css" />
+    <Content Include="Content\Site.master.css" />
+    <Content Include="Content\StatutoryFinanceRules.css" />
+    <Content Include="Content\StatutoryLedger.css" />
+    <Content Include="Dashboard.aspx" />
+    <Content Include="DeductionLedger.aspx" />
+    <Content Include="Department.aspx" />
+    <Content Include="DataVisibility.aspx" />
+    <Content Include="empAdvanceLedger.aspx" />
+    <Content Include="empAttendance.aspx" />
+    <Content Include="empAttendanceHubCustomization.aspx" />
+    <Content Include="empBranchLedger.aspx" />
+    <Content Include="empBranchManagement.aspx" />
+    <Content Include="empDashboard.aspx" />
+    <Content Include="empHalfDayLedger.aspx" />
+    <Content Include="empHolidays.aspx" />
+    <Content Include="empLateLedger.aspx" />
+    <Content Include="empLeaveLedger.aspx" />
+    <Content Include="empLunchLedger.aspx" />
+    <Content Include="empMasterReport.aspx" />
+    <Content Include="empOnDutyLedger.aspx" />
+    <Content Include="empOTLedger.aspx" />
+    <Content Include="empPayroll.aspx" />
+    <Content Include="empPermissionLedger.aspx" />
+    <Content Include="empTimeChangeLedger.aspx" />
+    <Content Include="empCompOffLedger.aspx" />
+    <Content Include="empWorkEntryReport.aspx" />
+    <Content Include="Holidays.aspx" />
+    <Content Include="LateLedger.aspx" />
+    <Content Include="LeaveLedger.aspx" />
+    <Content Include="LunchLedger.aspx" />
+    <Content Include="office_bg.png" />
+    <Content Include="Login.aspx" />
+    <Content Include="MasterReport.aspx" />
+    <Content Include="OfficialRegistry.aspx" />
+    <Content Include="OnDutyLedger.aspx" />
+    <Content Include="OTLedger.aspx" />
+    <Content Include="PaymentAudit.aspx" />
+    <Content Include="PayrollGeneration.aspx" />
+    <Content Include="PermissionLedger.aspx" />
+    <Content Include="Profile.aspx" />
+    <Content Include="empProfileSetting.aspx" />
+    <Content Include="ProfileSettings.aspx" />
+    <Content Include="RegisterNewBranch.aspx" />
+    <Content Include="RelievedStaffDatabase.aspx" />
+    <Content Include="SalaryLedger.aspx" />
+    <Content Include="Settings.aspx" />
+    <Content Include="SetWFH.ashx" />
+    <Content Include="Site.Master" />
+    <Content Include="StaffFinancialReport.aspx" />
+    <Content Include="StatutoryFinanceRules.aspx" />
+    <Content Include="StatutoryLedger.aspx" />
+    <Content Include="empTimeSheet.aspx" />
+    <Content Include="TimeSheet.aspx" />
+    <Content Include="Web.config" />
+    <Content Include="WeekendsPaidLeaves.aspx" />
+    <Content Include="MissedApproval.aspx" />
+    <Content Include="PermissionApproval.aspx" />
+    <Content Include="LeaveApproval.aspx" />
+    <Content Include="OnDutyApproval.aspx" />
+    <Content Include="LateApproval.aspx" />
+    <Content Include="OTApproval.aspx" />
+    <Content Include="TimeChangeApproval.aspx" />
+    <Content Include="AdvanceApproval.aspx" />
+    <Content Include="TimeChangeLedger.aspx" />
+    <Content Include="AdvanceLedger.aspx" />
+    <Content Include="empRequestLedger.aspx" />
+    <Content Include="RequestsNotification.aspx" />
+    <Content Include="WorkReportLedger.aspx" />
+    <Content Include="TaskManagement.aspx" />
+    <Content Include="empTaskManagement.aspx" />
+    <Content Include="LogDetails.aspx" />
+    <Content Include="HalfDayApproval.aspx" />
+    <Content Include="CompOffApproval.aspx" />
+    <Content Include="CompOffLedger.aspx" />
+    <Content Include="HalfDayLedger.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActiveStaff.aspx.designer.vb">
+      <DependentUpon>ActiveStaff.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ActiveStaff.aspx.vb">
+      <DependentUpon>ActiveStaff.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="AdvanceLog.aspx.designer.vb">
+      <DependentUpon>AdvanceLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvanceLog.aspx.vb">
+      <DependentUpon>AdvanceLog.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Attendance.aspx.designer.vb">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Attendance.aspx.vb">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttendanceHubCustomization.aspx.designer.vb">
+      <DependentUpon>AttendanceHubCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceHubCustomization.aspx.vb">
+      <DependentUpon>AttendanceHubCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="BranchLedger.aspx.designer.vb">
+      <DependentUpon>BranchLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BranchLedger.aspx.vb">
+      <DependentUpon>BranchLedger.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="BranchManagement.aspx.designer.vb">
+      <DependentUpon>BranchManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BranchManagement.aspx.vb">
+      <DependentUpon>BranchManagement.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.vb">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.vb">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DeductionLedger.aspx.designer.vb">
+      <DependentUpon>DeductionLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DeductionLedger.aspx.vb">
+      <DependentUpon>DeductionLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Department.aspx.designer.vb">
+      <DependentUpon>Department.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Department.aspx.vb">
+      <DependentUpon>Department.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataVisibility.aspx.designer.vb">
+      <DependentUpon>DataVisibility.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataVisibility.aspx.vb">
+      <DependentUpon>DataVisibility.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="empAdvanceLedger.aspx.designer.vb">
+      <DependentUpon>empAdvanceLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empAdvanceLedger.aspx.vb">
+      <DependentUpon>empAdvanceLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empAdvanceLog.aspx.vb">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empAttendance.aspx.designer.vb">
+      <DependentUpon>empAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empAttendance.aspx.vb">
+      <DependentUpon>empAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empAttendanceHubCustomization.aspx.designer.vb">
+      <DependentUpon>empAttendanceHubCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empAttendanceHubCustomization.aspx.vb">
+      <DependentUpon>empAttendanceHubCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="empBranchLedger.aspx.designer.vb">
+      <DependentUpon>empBranchLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empBranchLedger.aspx.vb">
+      <DependentUpon>empBranchLedger.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="empBranchManagement.aspx.designer.vb">
+      <DependentUpon>empBranchManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empBranchManagement.aspx.vb">
+      <DependentUpon>empBranchManagement.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="empDashboard.aspx.designer.vb">
+      <DependentUpon>empDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empDashboard.aspx.vb">
+      <DependentUpon>empDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empHalfDayLedger.aspx.designer.vb">
+      <DependentUpon>empHalfDayLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empHalfDayLedger.aspx.vb">
+      <DependentUpon>empHalfDayLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empHolidays.aspx.designer.vb">
+      <DependentUpon>empHolidays.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empHolidays.aspx.vb">
+      <DependentUpon>empHolidays.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empLateLedger.aspx.designer.vb">
+      <DependentUpon>empLateLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empLateLedger.aspx.vb">
+      <DependentUpon>empLateLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empLeaveLedger.aspx.designer.vb">
+      <DependentUpon>empLeaveLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empLeaveLedger.aspx.vb">
+      <DependentUpon>empLeaveLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empLunchLedger.aspx.designer.vb">
+      <DependentUpon>empLunchLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empLunchLedger.aspx.vb">
+      <DependentUpon>empLunchLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empMasterReport.aspx.designer.vb">
+      <DependentUpon>empMasterReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empMasterReport.aspx.vb">
+      <DependentUpon>empMasterReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empOnDutyLedger.aspx.designer.vb">
+      <DependentUpon>empOnDutyLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empOnDutyLedger.aspx.vb">
+      <DependentUpon>empOnDutyLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empOTLedger.aspx.designer.vb">
+      <DependentUpon>empOTLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empOTLedger.aspx.vb">
+      <DependentUpon>empOTLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empPayroll.aspx.vb">
+      <DependentUpon>empPayroll.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empPermissionLedger.aspx.designer.vb">
+      <DependentUpon>empPermissionLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empPermissionLedger.aspx.vb">
+      <DependentUpon>empPermissionLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empTimeChangeLedger.aspx.designer.vb">
+      <DependentUpon>empTimeChangeLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empTimeChangeLedger.aspx.vb">
+      <DependentUpon>empTimeChangeLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empCompOffLedger.aspx.vb">
+      <DependentUpon>empCompOffLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empTimeSheet.aspx.designer.vb">
+      <DependentUpon>empTimeSheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empTimeSheet.aspx.vb">
+      <DependentUpon>empTimeSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empWorkEntryReport.aspx.designer.vb">
+      <DependentUpon>empWorkEntryReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empWorkEntryReport.aspx.vb">
+      <DependentUpon>empWorkEntryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Holidays.aspx.designer.vb">
+      <DependentUpon>Holidays.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Holidays.aspx.vb">
+      <DependentUpon>Holidays.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="LateLedger.aspx.designer.vb">
+      <DependentUpon>LateLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LateLedger.aspx.vb">
+      <DependentUpon>LateLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LeaveLedger.aspx.designer.vb">
+      <DependentUpon>LeaveLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LeaveLedger.aspx.vb">
+      <DependentUpon>LeaveLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LunchLedger.aspx.designer.vb">
+      <DependentUpon>LunchLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LunchLedger.aspx.vb">
+      <DependentUpon>LunchLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterReport.aspx.designer.vb">
+      <DependentUpon>MasterReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MasterReport.aspx.vb">
+      <DependentUpon>MasterReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\MyExtensions\MyWebExtension.vb">
+      <VBMyExtensionTemplateID>Microsoft.VisualBasic.Web.MyExtension</VBMyExtensionTemplateID>
+      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="OfficialRegistry.aspx.designer.vb">
+      <DependentUpon>OfficialRegistry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OfficialRegistry.aspx.vb">
+      <DependentUpon>OfficialRegistry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OnDutyLedger.aspx.designer.vb">
+      <DependentUpon>OnDutyLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OnDutyLedger.aspx.vb">
+      <DependentUpon>OnDutyLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OTLedger.aspx.designer.vb">
+      <DependentUpon>OTLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OTLedger.aspx.vb">
+      <DependentUpon>OTLedger.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PaymentAudit.aspx.designer.vb">
+      <DependentUpon>PaymentAudit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentAudit.aspx.vb">
+      <DependentUpon>PaymentAudit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="PayrollGeneration.aspx.designer.vb">
+      <DependentUpon>PayrollGeneration.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PayrollGeneration.aspx.vb">
+      <DependentUpon>PayrollGeneration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PermissionLedger.aspx.designer.vb">
+      <DependentUpon>PermissionLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PermissionLedger.aspx.vb">
+      <DependentUpon>PermissionLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Profile.aspx.designer.vb">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Profile.aspx.vb">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="empProfileSetting.aspx.designer.vb">
+      <DependentUpon>empProfileSetting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empProfileSetting.aspx.vb">
+      <DependentUpon>empProfileSetting.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ProfileSettings.aspx.designer.vb">
+      <DependentUpon>ProfileSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileSettings.aspx.vb">
+      <DependentUpon>ProfileSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RegisterNewBranch.aspx.designer.vb">
+      <DependentUpon>RegisterNewBranch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RegisterNewBranch.aspx.vb">
+      <DependentUpon>RegisterNewBranch.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="RelievedStaffDatabase.aspx.designer.vb">
+      <DependentUpon>RelievedStaffDatabase.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RelievedStaffDatabase.aspx.vb">
+      <DependentUpon>RelievedStaffDatabase.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SalaryLedger.aspx.designer.vb">
+      <DependentUpon>SalaryLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryLedger.aspx.vb">
+      <DependentUpon>SalaryLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Settings.aspx.designer.vb">
+      <DependentUpon>Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.aspx.vb">
+      <DependentUpon>Settings.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SqlCn.vb" />
+    <Compile Include="GlobalModels.vb" />
+    <Compile Include="EmpWorkReportData.vb" />
+    <Compile Include="StaffFinancialReport.aspx.designer.vb">
+      <DependentUpon>StaffFinancialReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StaffFinancialReport.aspx.vb">
+      <DependentUpon>StaffFinancialReport.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StatutoryFinanceRules.aspx.designer.vb">
+      <DependentUpon>StatutoryFinanceRules.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StatutoryFinanceRules.aspx.vb">
+      <DependentUpon>StatutoryFinanceRules.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="StatutoryLedger.aspx.designer.vb">
+      <DependentUpon>StatutoryLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StatutoryLedger.aspx.vb">
+      <DependentUpon>StatutoryLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TimeSheet.aspx.designer.vb">
+      <DependentUpon>TimeSheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TimeSheet.aspx.vb">
+      <DependentUpon>TimeSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WeekendsPaidLeaves.aspx.designer.vb">
+      <DependentUpon>WeekendsPaidLeaves.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WeekendsPaidLeaves.aspx.vb">
+      <DependentUpon>WeekendsPaidLeaves.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="MissedApproval.aspx.designer.vb">
+      <DependentUpon>MissedApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MissedApproval.aspx.vb">
+      <DependentUpon>MissedApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PermissionApproval.aspx.designer.vb">
+      <DependentUpon>PermissionApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PermissionApproval.aspx.vb">
+      <DependentUpon>PermissionApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LeaveApproval.aspx.designer.vb">
+      <DependentUpon>LeaveApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LeaveApproval.aspx.vb">
+      <DependentUpon>LeaveApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OnDutyApproval.aspx.designer.vb">
+      <DependentUpon>OnDutyApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OnDutyApproval.aspx.vb">
+      <DependentUpon>OnDutyApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LateApproval.aspx.designer.vb">
+      <DependentUpon>LateApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LateApproval.aspx.vb">
+      <DependentUpon>LateApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OTApproval.aspx.designer.vb">
+      <DependentUpon>OTApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OTApproval.aspx.vb">
+      <DependentUpon>OTApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TimeChangeApproval.aspx.designer.vb">
+      <DependentUpon>TimeChangeApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TimeChangeApproval.aspx.vb">
+      <DependentUpon>TimeChangeApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvanceApproval.aspx.designer.vb">
+      <DependentUpon>AdvanceApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvanceApproval.aspx.vb">
+      <DependentUpon>AdvanceApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TimeChangeLedger.aspx.designer.vb">
+      <DependentUpon>TimeChangeLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TimeChangeLedger.aspx.vb">
+      <DependentUpon>TimeChangeLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvanceLedger.aspx.designer.vb">
+      <DependentUpon>AdvanceLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvanceLedger.aspx.vb">
+      <DependentUpon>AdvanceLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empRequestLedger.aspx.designer.vb">
+      <DependentUpon>empRequestLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="empRequestLedger.aspx.vb">
+      <DependentUpon>empRequestLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RequestsNotification.aspx.designer.vb">
+      <DependentUpon>RequestsNotification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RequestsNotification.aspx.vb">
+      <DependentUpon>RequestsNotification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WorkReportLedger.aspx.designer.vb">
+      <DependentUpon>WorkReportLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkReportLedger.aspx.vb">
+      <DependentUpon>WorkReportLedger.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TaskManagement.aspx.vb">
+      <DependentUpon>TaskManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="empTaskManagement.aspx.vb">
+      <DependentUpon>empTaskManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LogDetails.aspx.vb">
+      <DependentUpon>LogDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HalfDayApproval.aspx.vb">
+      <DependentUpon>HalfDayApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CompOffApproval.aspx.vb">
+      <DependentUpon>CompOffApproval.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="CompOffLedger.aspx.vb">
+      <DependentUpon>CompOffLedger.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="HalfDayLedger.aspx.designer.vb">
+      <DependentUpon>HalfDayLedger.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HalfDayLedger.aspx.vb">
+      <DependentUpon>HalfDayLedger.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64046</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44315/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+</Project>

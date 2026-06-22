@@ -1,0 +1,214 @@
+    Protected Sub btnSubmitRequest_Click(sender As Object, e As EventArgs) Handles btnSubmitRequest.Click
+        Try
+            ' Safety check for required controls
+            If reqDetails Is Nothing OrElse btnSubmitRequest Is Nothing Then Return
+
+            ' Logic to save the request to global list
+            Dim detailText As String = ""
+            Dim rTypeSelected = reqDetails.SelectedValue
+
+            If rTypeSelected = "Advance Request" Then
+                Dim reason = reqAdvReason.SelectedValue
+                Dim newText = If(txtNewAdvReason IsNot Nothing, txtNewAdvReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("Advance Request", reason)
+                End If
+                detailText = $"Amount: ₹{If(reqAdvAmount IsNot Nothing, reqAdvAmount.Text, "0")}, Repay in: {If(reqAdvRepayMonths IsNot Nothing, reqAdvRepayMonths.SelectedValue, "1")} Month(s), Mode: {If(reqAdvRepayMode IsNot Nothing, reqAdvRepayMode.SelectedValue, "Salary")}, Reason: {reason}, Details: {If(reqAdvDetails IsNot Nothing, reqAdvDetails.Text, "")}"
+            ElseIf rTypeSelected = "Permission" Then
+                Dim reason = reqPermReason.SelectedValue
+                Dim newText = If(txtNewPersonalReason IsNot Nothing, txtNewPersonalReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons(If(hfPermType.Value = "Personal", "PermissionPersonal", "PermissionDuty"), reason)
+                End If
+                detailText = $"Type: {If(hfPermType IsNot Nothing, hfPermType.Value, "Duty")}, Date: {FormatDateDisplay(If(reqPermDate IsNot Nothing, reqPermDate.Text, ""))}, Reason: {reason}, From: {TimeHelper.FormatTime12h(If(reqPermFrom IsNot Nothing, reqPermFrom.Text, ""))}, To: {TimeHelper.FormatTime12h(If(reqPermTo IsNot Nothing, reqPermTo.Text, ""))}, Notes: {If(reqPermDetails IsNot Nothing, reqPermDetails.Text, "")}"
+            ElseIf rTypeSelected = "Leave" Then
+                Dim reason = reqLeaveReason.SelectedValue
+                Dim newText = If(txtNewLeaveReason IsNot Nothing, txtNewLeaveReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("Leave", reason)
+                End If
+                Dim lType = "Full Day"
+                If hfReqLeaveType IsNot Nothing AndAlso Not String.IsNullOrEmpty(hfReqLeaveType.Value) Then
+                    lType = hfReqLeaveType.Value
+                Else
+                    ' Fallback if control is not linked by designer
+                    For Each k In Request.Form.AllKeys
+                        If k IsNot Nothing AndAlso k.EndsWith("$hfReqLeaveType") Then
+                            lType = Request.Form(k)
+                            Exit For
+                        End If
+                    Next
+                End If
+
+                ' Set precise request type for tracking
+                If lType = "Half Day" Then
+                    rTypeSelected = "Half Day"
+                End If
+
+                Dim leaveFrom = If(reqLeaveFromDate IsNot Nothing, reqLeaveFromDate.Text, "")
+                Dim leaveTo = If(reqLeaveToDate IsNot Nothing, reqLeaveToDate.Text, "")
+                Dim leaveDate = If(lType = "Half Day", If(reqHalfDayDate IsNot Nothing, reqHalfDayDate.Text, ""), leaveFrom)
+                
+                ' Fallback for Half Day date
+                if lType = "Half Day" AndAlso String.IsNullOrEmpty(leaveDate) Then
+                    For Each k In Request.Form.AllKeys
+                        If k IsNot Nothing AndAlso k.EndsWith("$reqHalfDayDate") Then
+                            leaveDate = Request.Form(k)
+                            Exit For
+                        End If
+                    Next
+                End If
+
+                detailText = $"Type: {lType}"
+                If lType = "Half Day" Then
+                    Dim fromTime = If(reqHalfDayFrom IsNot Nothing, reqHalfDayFrom.Text, "")
+                    Dim toTime = If(reqHalfDayTo IsNot Nothing, reqHalfDayTo.Text, "")
+                    
+                    ' Fallback to Request.Form if controls not linked
+                    If String.IsNullOrEmpty(fromTime) Then
+                        For Each k In Request.Form.AllKeys
+                            If k IsNot Nothing AndAlso k.EndsWith("$reqHalfDayFrom") Then
+                                fromTime = Request.Form(k)
+                                Exit For
+                            End If
+                        Next
+                    End If
+                    If String.IsNullOrEmpty(toTime) Then
+                        For Each k In Request.Form.AllKeys
+                            If k IsNot Nothing AndAlso k.EndsWith("$reqHalfDayTo") Then
+                                toTime = Request.Form(k)
+                                Exit For
+                            End If
+                        Next
+                    End If
+                    
+                    Dim timingText = If(Not String.IsNullOrEmpty(fromTime) AndAlso Not String.IsNullOrEmpty(toTime), 
+                                        TimeHelper.FormatTime12h(fromTime) & " - " & TimeHelper.FormatTime12h(toTime), 
+                                        "Not Specified")
+                    detailText &= $", Timing: {timingText}"
+                End If
+                detailText &= $", Leave From: {FormatDateDisplay(leaveDate)} To: {FormatDateDisplay(If(lType = "Half Day", leaveDate, leaveTo))}, Days: {If(reqLeaveDaysHidden IsNot Nothing, reqLeaveDaysHidden.Value, "1")}, Reason: {reason}, Notes: {If(reqLeaveDetails IsNot Nothing, reqLeaveDetails.Text, "")}"
+            ElseIf rTypeSelected = "Onduty" Then
+                Dim reason = reqOnDutyReason.SelectedValue
+                Dim newText = If(txtNewOnDutyReason IsNot Nothing, txtNewOnDutyReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("Onduty", reason)
+                End If
+                detailText = $"Onduty From: {FormatDateDisplay(If(reqOnDutyFromDate IsNot Nothing, reqOnDutyFromDate.Text, ""))} To: {FormatDateDisplay(If(reqOnDutyToDate IsNot Nothing, reqOnDutyToDate.Text, ""))}, Days: {If(reqOnDutyDaysHidden IsNot Nothing, reqOnDutyDaysHidden.Value, "1")}, Reason: {reason}, Notes: {If(reqOnDutyDetails IsNot Nothing, reqOnDutyDetails.Text, "")}"
+            ElseIf rTypeSelected = "Late Arrival" Then
+                Dim reason = reqLateReason.SelectedValue
+                Dim newText = If(txtNewLateReason IsNot Nothing, txtNewLateReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("Late Arrival", reason)
+                End If
+                detailText = $"Late Date: {FormatDateDisplay(If(reqLateDate IsNot Nothing, reqLateDate.Text, ""))}, Arrival Time: {TimeHelper.FormatTime12h(If(reqLateTime IsNot Nothing, reqLateTime.Text, ""))}, Reason: {reason}, Notes: {If(reqLateDetails IsNot Nothing, reqLateDetails.Text, "")}"
+            ElseIf rTypeSelected = "OT Reg" Then
+                Dim reason = reqOTReason.SelectedValue
+                Dim newText = If(txtNewOTReason IsNot Nothing, txtNewOTReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("OT Reg", reason)
+                End If
+                Dim otHrsVal As Integer = 0
+                Dim otMinsVal As Integer = 0
+                If reqOTHours IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(reqOTHours.Text) Then Integer.TryParse(reqOTHours.Text, otHrsVal)
+                If reqOTMinutes IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(reqOTMinutes.Text) Then Integer.TryParse(reqOTMinutes.Text, otMinsVal)
+                Dim totalOtDec As Double = otHrsVal + (otMinsVal / 60.0)
+
+                detailText = $"OT Date: {FormatDateDisplay(If(reqOTDate IsNot Nothing, reqOTDate.Text, ""))}, Total Hours: {Math.Round(totalOtDec, 2)}, Reason: {reason}, Notes: {If(reqOTDetails IsNot Nothing, reqOTDetails.Text, "")}"
+            ElseIf rTypeSelected = "Time Change" Then
+                Dim reason = reqTCReason.SelectedValue
+                Dim newText = If(txtNewTCReason IsNot Nothing, txtNewTCReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("Time Change", reason)
+                End If
+                Dim inVal = Request.Form(reqTCCurrentIn.UniqueID)
+                Dim outVal = Request.Form(reqTCCurrentOut.UniqueID)
+                detailText = $"Date: {FormatDateDisplay(If(reqTCDate IsNot Nothing, reqTCDate.Text, ""))}, Type: {If(reqTCAttType IsNot Nothing, reqTCAttType.SelectedValue, "")}, Current: {TimeHelper.FormatTime12h(inVal)}-{TimeHelper.FormatTime12h(outVal)}, New In: {TimeHelper.FormatTime12h(If(reqTCNewIn IsNot Nothing, reqTCNewIn.Text, ""))}, New Out: {TimeHelper.FormatTime12h(If(reqTCNewOut IsNot Nothing, reqTCNewOut.Text, ""))}, Reason: {reason}"
+            ElseIf rTypeSelected = "Comp Off" Then
+                Dim reason = reqCompOffReason.SelectedValue
+                Dim newText = If(txtNewCompOffReason IsNot Nothing, txtNewCompOffReason.Text.Trim(), "")
+                If String.IsNullOrEmpty(reason) AndAlso Not String.IsNullOrEmpty(newText) Then
+                    reason = newText
+                    SaveToCustomReasons("CompOff", reason)
+                End If
+                detailText = $"Worked Date: {FormatDateDisplay(If(reqCompOffWorkedDate IsNot Nothing, reqCompOffWorkedDate.Text, ""))}, Leave From: {FormatDateDisplay(If(reqCompOffFromDate IsNot Nothing, reqCompOffFromDate.Text, ""))} To: {FormatDateDisplay(If(reqCompOffToDate IsNot Nothing, reqCompOffToDate.Text, ""))}, Days: {If(reqCompOffDaysHidden IsNot Nothing, reqCompOffDaysHidden.Value, "1")}, Reason: {reason}, Notes: {If(reqCompOffDetails IsNot Nothing, reqCompOffDetails.Text, "")}"
+            Else
+                detailText = If(reqOtherText IsNot Nothing, reqOtherText.Text, "")
+            End If
+
+            Dim req As New EmpRequest With {
+                .RequestNo = If(reqNo IsNot Nothing AndAlso Not String.IsNullOrEmpty(reqNo.Text), reqNo.Text, GetNextRequestNo()),
+                .EmployeeId = ActiveEmployeeId,
+                .EmployeeName = If(litEmpName IsNot Nothing, litEmpName.Text, ""),
+                .Branch = If(litEmpBranch IsNot Nothing, litEmpBranch.Text, ""),
+                .RequestDateTime = If(reqDateTime IsNot Nothing, reqDateTime.Text, DateTime.Now.ToString("yyyy-MM-dd HH:mm")),
+                .RequestType = rTypeSelected,
+                .Details = detailText,
+                .Status = "Pending",
+                .Stage1Status = "Pending",
+                .Stage2Status = "Pending",
+                .Stage3Status = "Pending",
+                .Stage4Status = "Pending",
+                .Stage5Status = "Pending"
+            }
+
+            ' Automatically update Attendance Ledger for Half Day requests so they show as "Pending"
+            If rTypeSelected = "Half Day" Then
+                Try
+                    Attendance.LoadDataFromFile()
+                    Dim hdDate As DateTime = DateTime.MinValue
+                    Dim formats() As String = {"dd-MM-yyyy", "dd/MM/yyyy", "yyyy-MM-dd", "MM/dd/yyyy"}
+                    
+                    ' Extract date from details or controls
+                    Dim dateStr As String = If(reqHalfDayDate IsNot Nothing, reqHalfDayDate.Text, "")
+                    
+                    ' Fallback 1: Request.Form
+                    If String.IsNullOrEmpty(dateStr) Then
+                        For Each k In Request.Form.AllKeys
+                            If k IsNot Nothing AndAlso k.EndsWith("$reqHalfDayDate") Then
+                                dateStr = Request.Form(k)
+                                Exit For
+                            End If
+                        Next
+                    End If
+
+                    ' Fallback 2: detailText extraction
+                    If String.IsNullOrEmpty(dateStr) Then
+                        If detailText.Contains("Leave From: ") Then
+                            dateStr = detailText.Split(New String() {"Leave From: "}, StringSplitOptions.None)(1).Split(" "c)(0).Trim()
+                            If dateStr.EndsWith(",") Then dateStr = dateStr.Substring(0, dateStr.Length - 1)
+                        End If
+                    End If
+
+                    If Not String.IsNullOrEmpty(dateStr) AndAlso DateTime.TryParseExact(dateStr, formats, Globalization.CultureInfo.InvariantCulture, Globalization.DateTimeStyles.None, hdDate) Then
+                        Dim empIdToUse As String = If(Not String.IsNullOrEmpty(ActiveEmployeeId), ActiveEmployeeId, Session("UserId").ToString())
+                        
+                        Dim record = Attendance.AttendanceData.FirstOrDefault(Function(r) r.EmployeeId = empIdToUse AndAlso r.AttendanceDate.Date = hdDate.Date)
+                        If record Is Nothing Then
+                            record = New AttendanceRecord With {.EmployeeId = empIdToUse, .AttendanceDate = hdDate.Date}
+                            Attendance.AttendanceData.Add(record)
+                        End If
+                        
+                        ' Only update if not already approved/rejected to avoid overwriting final states
+                        If String.IsNullOrEmpty(record.ApprovedBy) OrElse record.ApprovedBy = "-" Then
+                            record.Status = "halfday"
+                            record.HalfDayReason = If(reqLeaveReason IsNot Nothing AndAlso Not String.IsNullOrEmpty(reqLeaveReason.SelectedValue), reqLeaveReason.SelectedValue, "Half Day Request")
+                            record.RequestNo = req.RequestNo
+                            record.PermissionHours = "Standard Half Day"
+                            record.ApprovedBy = "-" ' To show as Pending
+                            record.ApprovedAt = "-"
+                            Attendance.SaveDataToFile()
+                        End If
+                    End If
+                Catch
+                    ' Silent fail for ledger update, main request is already saved
+                End Try
+            End If
+

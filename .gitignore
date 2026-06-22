@@ -1,0 +1,10 @@
+bin/
+obj/
+packages/
+*.user
+*.suo
+.vs/
+TempFiles/
+Uploads/
+*.exe
+*.dll

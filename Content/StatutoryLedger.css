@@ -1,0 +1,260 @@
+/* StatutoryLedger.css */
+/* Root Variables */
+:root {
+    --primary-orange: #d97706;
+    --primary-orange-dark: #b45309;
+    --bg-light: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --positive-green: #10b981;
+    --negative-red: #ef4444;
+    --employer-blue: #2563eb;
+    --employee-orange: #ea580c;
+}
+
+.container {
+    width: 100%;
+    max-width: 1500px;
+}
+
+/* Header Section */
+.page-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.header-content h1.header-title,
+.header-content p.header-description {
+    margin: 0;
+}
+
+.header-content .header-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.header-content .header-description {
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: white;
+    padding: 12px 32px;
+    border-radius: 14px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* Combined Month Selector (ASP.NET DropDownList) */
+.month-dropdown-control {
+    /* Applying styles to match the original custom dropdown look */
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: background 0.2s;
+    background-color: white;
+    border: 1px solid #f1f5f9;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.95rem;
+    cursor: pointer;
+    /* Customizing default select appearance for consistency */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    /* Custom SVG chevron-down */
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 36px;
+    /* Make space for the custom arrow */
+    min-width: 180px;
+}
+
+.month-dropdown-control:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.month-dropdown-control:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+/* Integrated Date Input Box (ASP.NET TextBox) */
+.date-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.date-input-container:focus-within {
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+.date-input-container input.date-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    width: 100px;
+}
+
+.date-input-container i {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Ledger Card & Tables */
+.ledger-card {
+    background: white;
+    border-radius: 28px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 20px;
+    padding-left: 8px;
+    display: block;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead tr {
+    background: #fff9f5;
+}
+
+th {
+    padding: 24px 32px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #b45309;
+    text-align: left;
+    border-bottom: 1px solid #fee6d3;
+}
+
+td {
+    padding: 24px 32px;
+    text-align: left;
+    border-bottom: 1px solid #f8fafc;
+    color: #334155;
+    font-size: 0.95rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #fbfcfd;
+}
+
+.money-cell {
+    font-weight: 700;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+}
+
+.share-employee {
+    color: var(--employee-orange);
+}
+
+.share-employer {
+    color: var(--employer-blue);
+}
+
+.total-row {
+    background: #fffafa;
+    border-top: 2px solid #fee6d3;
+}
+
+.total-row td {
+    color: #b45309;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+.total-val {
+    font-size: 1.1rem !important;
+}
+
+/* Scrollbar */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-item {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .month-dropdown-control,
+    .date-input-container {
+        flex-grow: 1;
+        width: 100%;
+    }
+}

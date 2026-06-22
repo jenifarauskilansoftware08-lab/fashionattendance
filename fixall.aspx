@@ -1,0 +1,23 @@
+<%@ Page Language=""VB"" %>
+<%@ Import Namespace=""System.Data"" %>
+<%@ Import Namespace=""MySql.Data.MySqlClient"" %>
+<script runat=""server"">
+    Protected Sub Page_Load(sender As Object, e As EventArgs)
+        Dim connStr = ""server=sg2plmcpnl503891.prod.sin2.secureserver.net;database=Attendance;uid=Designer;pwd=_(uhIso]@z?T;Charset=utf8mb4;""
+        Using conn As New MySqlConnection(connStr)
+            conn.Open()
+            Dim cmd As New MySqlCommand(""SELECT AutoId, Model FROM SystemRegistry"", conn)
+            Dim da As New MySqlDataAdapter(cmd)
+            Dim dt As New DataTable()
+            da.Fill(dt)
+            
+            Dim i As Integer = 500
+            For Each row As DataRow In dt.Rows
+                Dim model As String = row(""Model"").ToString()
+                Dim updateCmd As New MySqlCommand(""UPDATE SystemRegistry SET AutoId = "" & i & "" WHERE Model = '"" & model.Replace(""'"", """""") & ""' LIMIT 1"", conn)
+                updateCmd.ExecuteNonQuery()
+                i += 1
+            Next
+        End Using
+    End Sub
+</script>

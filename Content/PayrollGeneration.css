@@ -1,0 +1,900 @@
+/* PayrollGeneration.css */
+.container {
+    width: 100%;
+    max-width: 1700px;
+}
+
+.page-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.page-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.page-description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+    align-items: center;
+}
+
+.month-selector {
+    height: 44px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+    color: #475569;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #f8fafc;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.month-selector:hover {
+    border-color: var(--primary-orange);
+    background: white;
+}
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 280px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 40px !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: #f8fafc;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.search-input:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.search-input:focus {
+    border-color: var(--primary-orange);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+    outline: none;
+}
+
+.btn {
+    padding: 0 24px;
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.btn-generate {
+    background: var(--primary-orange);
+    color: white;
+}
+
+.btn-generate:hover {
+    background: var(--primary-orange-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.btn-outline:hover {
+    border-color: #cbd5e1;
+    background: white;
+}
+
+.payroll-card {
+    background: white;
+    border-radius: 30px;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    min-height: calc(100vh - 280px) !important;
+    max-height: calc(100vh - 280px) !important;
+    border-radius: 30px;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+}
+
+.ledger-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.ledger-table thead tr:first-child th {
+    background: #fff9f5;
+    padding: 24px 20px;
+    border-bottom: 1px solid #fee6d3;
+}
+
+.ledger-table thead tr:last-child th {
+    background: #fffafa;
+    top: 67px;
+    z-index: 19;
+    padding: 12px 16px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+th {
+    padding: 16px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+    text-align: left;
+    position: relative;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f8fafc;
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #fbfcfd;
+}
+
+td {
+    padding: 12px 12px;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.ledger-table thead tr:first-child th:first-child,
+.ledger-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: white;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.02);
+}
+
+.ledger-table thead tr:first-child th:first-child {
+    z-index: 40;
+    background: #fff9f5;
+}
+
+.ledger-table td:first-child {
+    z-index: 10;
+}
+
+tbody tr:hover td:first-child {
+    background-color: #fbfcfd;
+}
+
+.num-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.btn-action-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: row;
+    /* Strict horizontal layout */
+    flex-wrap: nowrap;
+    /* Prevents stacking at all costs */
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-action-mini:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-action-mini.view:hover {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.btn-action-mini.edit:hover {
+    color: #f59e0b;
+    background: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.btn-action-mini.generate:hover {
+    color: #10b981;
+    background: #f0fdf4;
+    border-color: #10b981;
+}
+
+.emp-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden !important;
+}
+
+.avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #10b981;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    border: 2.5px solid white;
+}
+
+.emp-info .name {
+    display: block;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.emp-info .role {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.emp-info .joining-date {
+    display: block;
+    font-size: 0.65rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.period-val {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.salary-val {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.worked-val {
+    color: var(--text-dark);
+}
+
+.ot-pay-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.ot-pay-val {
+    color: var(--primary-orange);
+    font-weight: 700;
+}
+
+.ot-hours {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.negative-val {
+    color: #e11d48;
+}
+
+.deductions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.deduction-badges {
+    display: flex;
+    gap: 4px;
+}
+
+.badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-esi {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.badge-pf {
+    background: #dcfce7;
+    color: #10b981;
+}
+
+.badge-abs {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.net-amount {
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+    .page-header-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .filters-wrapper {
+        flex-direction: column;
+    }
+
+    .filter-input {
+        width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .payroll-table {
+        min-width: 1000px;
+        /* Enable horizontal scrolling */
+    }
+}
+
+@media (max-width: 768px) {
+    .action-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .payroll-table th,
+    .payroll-table td {
+        padding: 12px 10px;
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 900px;
+    max-height: 94vh;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 20px 32px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.modal-body {
+    padding: 32px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.modal-footer {
+    padding: 20px 32px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: white;
+}
+
+/* Payslip Wrapper (The "Paper" look) */
+.payslip-wrapper {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.payslip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 30px;
+    min-height: 130px;
+}
+
+.header-left {
+    display: flex;
+    align-items: flex-start;
+}
+
+.payslip-logo {
+    max-width: 170px;
+    height: auto !important;
+    max-height: 60px;
+    object-fit: contain;
+    display: block;
+    padding: 0;
+}
+
+.payslip-title-block {
+    text-align: right;
+}
+
+.document-title {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.payslip-period {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.employee-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.detail-item label {
+    display: block;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.detail-item span {
+    display: block;
+    font-size: 0.9rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.payslip-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.payslip-data-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.75rem;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: left;
+    width: 30%;
+}
+
+.payslip-data-table th.text-right {
+    width: 20%;
+}
+
+.payslip-data-table td {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.payslip-data-table tfoot th {
+    background: #f8fafc;
+    padding: 16px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.net-pay-row {
+    background: #fff1f2 !important;
+}
+
+.net-amt-val {
+    color: #ef4444 !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+/* Modal Buttons */
+.btn-secondary {
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #0f172a;
+}
+
+.btn-primary {
+    background: var(--primary-orange);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-orange-dark);
+}
+
+/* Edit Modal Specifics */
+.payslip-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.payslip-modal-overlay.show {
+    opacity: 1;
+}
+
+.payslip-modal-content.edit-modal {
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.payslip-modal-overlay.show .edit-modal {
+    transform: scale(1);
+}
+
+.edit-form-container {
+    padding: 10px 0;
+}
+
+.edit-input {
+    transition: all 0.2s;
+    background: #fdfdfd;
+}
+
+.edit-input:focus {
+    border-color: #f59e0b !important;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+    outline: none;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+
+/* Resizer Styles */
+.resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    cursor: col-resize;
+    user-select: none;
+    height: 100%;
+    z-index: 999;
+    border-right: 2px solid #cbd5e1;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.resizer:hover, .resizing {
+    border-right: 3px solid #f59e0b; /* Orange theme */
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+.noselect {
+    user-select: none;
+}
+
+
+/* PRINT STYLES - Final Fix for blank pages */
+@media print {
+
+    /* Hide all main UI components */
+    .sidebar,
+    .page-header,
+    .page-header-section,
+    .payroll-card,
+    .modal-header,
+    .modal-footer,
+    .close-btn,
+    footer,
+    #loadingOverlay,
+    .loading-overlay {
+        display: none !important;
+    }
+
+    /* Reset body and container */
+    body,
+    .main-content,
+    .dashboard-wrapper,
+    #form1 {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    /* Force modal to be the single focus */
+    #payslipModal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        display: block !important;
+        visibility: visible !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        z-index: 9999 !important;
+        box-shadow: none !important;
+    }
+
+    /* Ensure modal content takes full width */
+    #payslipModal .modal-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* The actual payslip paper */
+    #payslipPaper {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        padding: 15mm !important;
+        background: white !important;
+        box-shadow: none !important;
+    }
+
+    #payslipPaper * {
+        visibility: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+    }
+
+    @page {
+        margin: 10mm;
+        size: A4 portrait;
+    }
+}
